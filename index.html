@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🎁 CLAIM YOUR FREE IPHONE 15 PRO!</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            text-align: center; 
+            background: linear-gradient(#4a00e0, #8e2de2);
+            color: white; 
+            padding: 20px;
+        }
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 15px;
+        }
+        button {
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0;
+        }
+        .disclaimer {
+            font-size: 10px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 YOU WON AN IPHONE 15 PRO!</h1>
+        <p>Complete 1 step to unlock your prize:</p>
+        <button onclick="showShareStep()">CLAIM NOW</button>
+        <p class="disclaimer">Reward availability: 0.001%. This is a promotional simulation.</p>
+    </div>
+
+    <script>
+        function showShareStep() {
+            document.querySelector(".container").innerHTML = `
+                <h1>🔓 SHARE TO UNLOCK!</h1>
+                <p>Share this link with <b>20 friends</b> to claim your iPhone:</p>
+                <input type="text" value="https://yourlink.com" id="shareLink" readonly>
+                <button onclick="copyLink()">COPY LINK</button>
+                <p><small>After sharing, <a href="gotcha.html">click here</a> to check reward status.</small></p>
+                <p class="disclaimer">No purchase necessary. Void where prohibited.</p>
+            `;
+        }
+        function copyLink() {
+            const link = document.getElementById("shareLink");
+            link.select();
+            document.execCommand("copy");
+            alert("Link copied! Paste and share with 20 friends.");
+        }
+    </script>
+</body>
+</html>

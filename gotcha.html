@@ -1,63 +1,37 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>🎁 CLAIM YOUR FREE IPHONE 15 PRO!</title>
+    <title>⏳ PROCESSING YOUR REWARD...</title>
     <style>
         body { 
             font-family: Arial, sans-serif; 
             text-align: center; 
-            background: linear-gradient(#4a00e0, #8e2de2);
+            background: linear-gradient(#11998e, #38ef7d);
             color: white; 
-            padding: 20px;
+            padding: 50px;
         }
-        .container {
-            max-width: 500px;
+        .loader {
+            border: 16px solid #f3f3f3;
+            border-top: 16px solid #3498db;
+            border-radius: 50%;
+            width: 120px;
+            height: 120px;
+            animation: spin 2s linear infinite;
             margin: 50px auto;
-            padding: 30px;
-            background: rgba(0,0,0,0.5);
-            border-radius: 15px;
         }
-        button {
-            background: #ff6b00;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 18px;
-            border-radius: 50px;
-            cursor: pointer;
-            margin: 20px 0;
-        }
-        .disclaimer {
-            font-size: 10px;
-            opacity: 0.7;
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎉 YOU WON AN IPHONE 15 PRO!</h1>
-        <p>Complete 1 step to unlock your prize:</p>
-        <button onclick="showShareStep()">CLAIM NOW</button>
-        <p class="disclaimer">Reward availability: 0.001%. This is a promotional simulation.</p>
-    </div>
-
-    <script>
-        function showShareStep() {
-            document.querySelector(".container").innerHTML = `
-                <h1>🔓 SHARE TO UNLOCK!</h1>
-                <p>Share this link with <b>20 friends</b> to claim your iPhone:</p>
-                <input type="text" value="https://yourlink.com" id="shareLink" readonly>
-                <button onclick="copyLink()">COPY LINK</button>
-                <p><small>After sharing, <a href="gotcha.html">click here</a> to check reward status.</small></p>
-                <p class="disclaimer">No purchase necessary. Void where prohibited.</p>
-            `;
-        }
-        function copyLink() {
-            const link = document.getElementById("shareLink");
-            link.select();
-            document.execCommand("copy");
-            alert("Link copied! Paste and share with 20 friends.");
-        }
-    </script>
-</body>
-</html>
+    <h1>⏳ PROCESSING YOUR IPHONE 15 PRO...</h1>
+    <div class="loader"></div>
+    <p>Checking shares... (this may take 24 hours)</p>
+    <p><small>While you wait, check these <a href="https://ogads.com" style="color:rgb(15, 15, 5);">real giveaways</a>.</small></p>
+    
+    <!-- PropellerAds Pop-Up -->
+    <script type="text/javascript" src="//ADsterra.com/popunder.js?owner=YOUR_ID"></script>
+</body><script type='text/javascript' src='//pl27444693.profitableratecpm.com/61/39/49/6139496af5816c1b155f42bd1bba74a8.js'></script>
+</html
