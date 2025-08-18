@@ -69,19 +69,33 @@
             font-weight: bold;
             color: #ffcc00;
         }
+        #whatsappButton {
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        #whatsappButton img {
+            width: 24px;
+            height: 24px;
+        }
     </style>
 </head>
 <body>
     <!-- STEP 1: SHARE PAGE -->
     <div class="container" id="sharePage">
         <h1>🔓 SHARE TO UNLOCK!</h1>
-        <p>Share this link with <b><span id="shareCount">20</span> friends</b> to claim your reward:</p>
+        <p>Share with <b><span id="shareCount">20</span> friends</b> on WhatsApp to claim:</p>
         <input type="text" id="shareLink" value="https://livingpeace19.github.io" readonly>
-        <button onclick="shareLink()">SHARE NOW</button>
+        <button id="whatsappButton" onclick="shareOnWhatsApp()">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+            SHARE ON WHATSAPP
+        </button>
         <p class="disclaimer">No purchase necessary. Void where prohibited.</p>
     </div>
 
-    <!-- STEP 2: GIFT BOX SELECTION (HIDDEN INITIALLY) -->
+    <!-- STEP 2: GIFT BOX SELECTION -->
     <div class="container hidden" id="giftPage">
         <h1>🎁 CHOOSE YOUR GIFT BOX!</h1>
         <p>Select 1 box to reveal your prize:</p>
@@ -91,7 +105,7 @@
         <div class="gift-box" onclick="revealPrize(4)">4</div>
     </div>
 
-    <!-- STEP 3: PRIZE REVEAL (HIDDEN INITIALLY) -->
+    <!-- STEP 3: PRIZE REVEAL -->
     <div class="container hidden" id="prizePage">
         <h1>🎉 CONGRATULATIONS!</h1>
         <p>You won:</p>
@@ -103,16 +117,22 @@
     <script>
         let sharesNeeded = 20;
         let currentShares = 0;
+        const shareMessage = "🎉 I just claimed a FREE Netflix subscription! You can get yours too:\nhttps://livingpeace19.github.io";
 
-        function shareLink() {
-            // Simulate sharing
+        function shareOnWhatsApp() {
+            // Open WhatsApp share dialog
+            window.open(`https://wa.me/?text=${encodeURIComponent(shareMessage)}`, '_blank');
+            
+            // Count the share (in real life this would need backend verification)
             currentShares++;
             document.getElementById("shareCount").textContent = sharesNeeded - currentShares;
             
             // Check if enough shares
             if (currentShares >= sharesNeeded) {
-                document.getElementById("sharePage").classList.add("hidden");
-                document.getElementById("giftPage").classList.remove("hidden");
+                setTimeout(() => {
+                    document.getElementById("sharePage").classList.add("hidden");
+                    document.getElementById("giftPage").classList.remove("hidden");
+                }, 1500);
             } else {
                 alert(`Shared successfully! ${sharesNeeded - currentShares} more shares needed.`);
             }
