@@ -1,75 +1,135 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>🎁 CLAIM YOUR FREE IPHONE!</title>
+    <title>🎁 CLAIM YOUR FREE REWARD!</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <style>
-        body { 
-            font-family: Arial, sans-serif; 
-            text-align: center; 
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
             background: linear-gradient(#4a00e0, #8e2de2);
-            color: white; 
+            color: white;
             padding: 20px;
+            margin: 0;
         }
         .container {
             max-width: 500px;
-            margin: 0 auto;
+            margin: 30px auto;
             padding: 30px;
             background: rgba(0,0,0,0.5);
             border-radius: 15px;
-        }
-        #shareLink {
-            width: 100%;
-            padding: 10px;
-            margin: 15px 0;
-            background: rgba(255,255,255,0.2);
-            color: white;
-            border: 1px dashed #ccc;
-            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
         }
         button {
             background: #ff6b00;
             color: white;
-            padding: 15px 30px;
             border: none;
-            border-radius: 50px;
+            padding: 15px 30px;
             font-size: 18px;
+            border-radius: 50px;
             cursor: pointer;
+            margin: 10px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #ff8c00;
+            transform: scale(1.05);
+        }
+        #shareLink {
+            width: 80%;
+            padding: 10px;
+            margin: 15px auto;
+            border: 2px dashed #ccc;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            text-align: center;
+            display: block;
         }
         .disclaimer {
             font-size: 10px;
             opacity: 0.7;
-            margin-top: 20px;
+            margin-top: 30px;
+        }
+        .gift-box {
+            width: 100px;
+            height: 100px;
+            background: #ffcc00;
+            margin: 10px;
+            display: inline-block;
+            line-height: 100px;
+            font-size: 24px;
+            cursor: pointer;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .hidden {
+            display: none;
+        }
+        #shareCount {
+            font-weight: bold;
+            color: #ffcc00;
         }
     </style>
 </head>
 <body>
-    <div class="container">
+    <!-- STEP 1: SHARE PAGE -->
+    <div class="container" id="sharePage">
         <h1>🔓 SHARE TO UNLOCK!</h1>
-        <p>Share this link with <b>20 friends</b> to claim your iPhone:</p>
-        
-        <!-- FIXED: Link will ALWAYS appear now -->
+        <p>Share this link with <b><span id="shareCount">20</span> friends</b> to claim your reward:</p>
         <input type="text" id="shareLink" value="https://livingpeace19.github.io" readonly>
-        
-        <button onclick="copyAndRedirect()">COPY LINK</button>
-        <p><small>After sharing, you'll automatically proceed</small></p>
+        <button onclick="shareLink()">SHARE NOW</button>
         <p class="disclaimer">No purchase necessary. Void where prohibited.</p>
     </div>
 
+    <!-- STEP 2: GIFT BOX SELECTION (HIDDEN INITIALLY) -->
+    <div class="container hidden" id="giftPage">
+        <h1>🎁 CHOOSE YOUR GIFT BOX!</h1>
+        <p>Select 1 box to reveal your prize:</p>
+        <div class="gift-box" onclick="revealPrize(1)">1</div>
+        <div class="gift-box" onclick="revealPrize(2)">2</div>
+        <div class="gift-box" onclick="revealPrize(3)">3</div>
+        <div class="gift-box" onclick="revealPrize(4)">4</div>
+    </div>
+
+    <!-- STEP 3: PRIZE REVEAL (HIDDEN INITIALLY) -->
+    <div class="container hidden" id="prizePage">
+        <h1>🎉 CONGRATULATIONS!</h1>
+        <p>You won:</p>
+        <h2>1 MONTH NETFLIX PREMIUM</h2>
+        <p id="prizeCode">Code: NFX-<span id="randomCode">A7B9C2D4</span></p>
+        <button onclick="window.location.href='gotcha.html'">CLAIM YOUR PRIZE</button>
+    </div>
+
     <script>
-        // FIXED: Guaranteed to work
-        function copyAndRedirect() {
-            // Copy link
-            const link = document.getElementById("shareLink");
-            link.select();
-            document.execCommand("copy");
+        let sharesNeeded = 20;
+        let currentShares = 0;
+
+        function shareLink() {
+            // Simulate sharing
+            currentShares++;
+            document.getElementById("shareCount").textContent = sharesNeeded - currentShares;
             
-            // Show confirmation
-            alert("Link copied! Share with 20 friends to continue.");
+            // Check if enough shares
+            if (currentShares >= sharesNeeded) {
+                document.getElementById("sharePage").classList.add("hidden");
+                document.getElementById("giftPage").classList.remove("hidden");
+            } else {
+                alert(`Shared successfully! ${sharesNeeded - currentShares} more shares needed.`);
+            }
+        }
+
+        function revealPrize(boxNumber) {
+            document.getElementById("giftPage").classList.add("hidden");
             
-            // Redirect after 3 seconds
-            setTimeout(function() {
-                window.location.href = "gotcha.html";
-            }, 3000);
+            // Generate random code
+            const randomChars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let code = '';
+            for (let i = 0; i < 8; i++) {
+                code += randomChars.charAt(Math.floor(Math.random() * randomChars.length));
+            }
+            document.getElementById("randomCode").textContent = code;
+            
+            document.getElementById("prizePage").classList.remove("hidden");
         }
     </script>
 </body>
